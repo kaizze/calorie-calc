@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Υπολογισμός Αναλογίας Μέσης Ισχίων (WHR)</title>
+    <meta name="description" content="Χρησιμοποίηστε την παρακάτω φόρμα για να υπολογίσετε τον Δείκτη WHR">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/calculator.css">
+    
+    <!-- Updated favicon references -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicons/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicons/favicon-16x16.png">
+    
+    <!-- og -->
+    <meta content="Υπολογισμός Αναλογίας Μέσης Ισχίων (WHR)" property="og:title" />
+    <meta content="Χρησιμοποίηστε την παρακάτω φόρμα για να υπολογίσετε τον Δείκτη WHR" property="og:description" />
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">Θερμιδομετρητής</h1>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Θερμίδες</a>
+                    <a href="bmi.html" class="nav-link">BMI</a>
+                    <a href="whr.html" class="nav-link active">WHR</a>
+                    <a href="blog.html" class="nav-link">Blog</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2 class="hero-title">Υπολογισμός WHR</h2>
+                <p class="hero-description">Υπολογίστε την Αναλογία Μέσης-Ισχίων</p>
+            </section>
+
+            <!-- Calculator -->
+            <section class="calculator-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Εισάγετε τα Στοιχεία σας</h3>
+                    </div>
+                    <div class="card-content">
+                        <form id="whrForm" class="calculator-form">
+                            <div class="form-group">
+                                <label class="form-label">Φύλο</label>
+                                <div class="gender-select">
+                                    <div class="gender-option" onclick="selectGender('male')">
+                                        <input type="radio" name="gender" id="male" value="male" required>
+                                        <label for="male" class="gender-label">Άνδρας</label>
+                                    </div>
+                                    <div class="gender-option" onclick="selectGender('female')">
+                                        <input type="radio" name="gender" id="female" value="female" required>
+                                        <label for="female" class="gender-label">Γυναίκα</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="waist">Περιφέρεια Μέσης (cm)</label>
+                                <input type="number" id="waist" class="form-input" placeholder="π.χ. 80" step="0.1" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="hip">Περιφέρεια Ισχίων (cm)</label>
+                                <input type="number" id="hip" class="form-input" placeholder="π.χ. 100" step="0.1" required>
+                            </div>
+                            <button type="submit" class="btn-primary btn-full">Υπολογισμός WHR</button>
+                        </form>
+
+                        <!-- Results -->
+                        <div id="whrResult" class="result-section" style="display: none;">
+                            <div class="result-card">
+                                <p class="result-title">Η Αναλογία Μέσης-Ισχίων σας</p>
+                                <p class="result-value" id="whrValue">0</p>
+                                <p class="result-category" id="whrCategory">-</p>
+                                <p class="result-description" id="whrDescription">-</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Information -->
+                <div class="card" style="margin-top: 2rem;">
+                    <div class="card-header">
+                        <h3 class="card-title">Τι είναι ο WHR;</h3>
+                    </div>
+                    <div class="card-content">
+                        <p style="margin-bottom: 1rem; line-height: 1.6;">
+                            Ο δείκτης WHR (Waist-to-Hip Ratio) είναι ο λόγος της περιφέρειας της μέσης προς την περιφέρεια των ισχύων. Χρησιμοποιείται για την αξιολόγηση της κατανομής του σωματικού λίπους και του κινδύνου για καρδιαγγειακά προβλήματα.
+                        </p>
+                        <p style="margin-bottom: 1rem; line-height: 1.6;">
+                            <strong>Πώς μετράτε:</strong>
+                        </p>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem; line-height: 1.8;">
+                            <li>Μέση: Μετρήστε γύρω από το στενότερο σημείο της μέσης σας</li>
+                            <li>Ισχία: Μετρήστε γύρω από το πλατύτερο σημείο των ισχίων σας</li>
+                        </ul>
+                        <p style="font-size: 0.875rem; color: var(--color-muted-foreground); line-height: 1.6;">
+                            <strong>Σημείωση:</strong> Υψηλότερες τιμές WHR υποδηλώνουν μεγαλύτερη συγκέντρωση λίπους στην κοιλιακή χώρα, που σχετίζεται με αυξημένο κίνδυνο για καρδιαγγειακά νοσήματα.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">&copy; 2025 Θερμιδομετρητής. Όλα τα δικαιώματα κατοχυρωμένα.</p>
+        </div>
+    </footer>
+
+    <script src="js/whr-calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Θερμιδομετρητής - Υπολογιστής Θερμίδων</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">Θερμιδομετρητής</h1>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link active">Θερμίδες</a>
+                    <a href="bmi.html" class="nav-link">BMI</a>
+                    <a href="whr.html" class="nav-link">WHR</a>
+                    <a href="blog.html" class="nav-link">Blog</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2 class="hero-title">Υπολογιστής Θερμίδων</h2>
+                <p class="hero-description">Υπολογίστε τις θερμίδες των τροφίμων σας εύκολα και γρήγορα</p>
+            </section>
+
+            <!-- Calculator Section -->
+            <section class="calculator-section">
+                <div class="calculator-grid">
+                    <!-- Food Selection -->
+                    <div class="calculator-main">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Επιλέξτε Τρόφιμα</h3>
+                            </div>
+                            <div class="card-content">
+                                <!-- Search -->
+                                <div class="search-wrapper">
+                                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <path d="m21 21-4.35-4.35"></path>
+                                    </svg>
+                                    <input type="text" id="searchInput" class="search-input" placeholder="Αναζήτηση τροφίμων...">
+                                </div>
+
+                                <!-- Alphabet Filter -->
+                                <div class="alphabet-filter" id="alphabetFilter"></div>
+
+                                <!-- Food List -->
+                                <div class="food-list" id="foodList">
+                                    <p class="loading-text">Φόρτωση...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Selected Foods Summary -->
+                    <div class="calculator-sidebar">
+                        <div class="card sticky">
+                            <div class="card-header">
+                                <div class="card-header-flex">
+                                    <h3 class="card-title">Επιλεγμένα</h3>
+                                    <button id="clearBtn" class="btn-ghost btn-sm" style="display: none;">Καθαρισμός</button>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div id="selectedFoodsList" class="selected-foods-empty">
+                                    <p class="empty-text">Δεν έχετε επιλέξει τρόφιμα</p>
+                                </div>
+                                <div id="totalSection" class="total-section" style="display: none;">
+                                    <div class="total-row">
+                                        <span class="total-label">Σύνολο Θερμίδων:</span>
+                                        <span class="total-badge" id="totalCalories">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Post -->
+            <section class="featured-post">
+                <div class="card featured-card">
+                    <div class="featured-content">
+                        <div class="featured-text">
+                            <span class="featured-badge">Προτεινόμενο Άρθρο</span>
+                            <h3 class="featured-title">10 Τρόφιμα με Υψηλή Θρεπτική Αξία</h3>
+                            <p class="featured-description">Ανακαλύψτε τα καλύτερα τρόφιμα που προσφέρουν μέγιστη θρεπτική αξία με λιγότερες θερμίδες.</p>
+                            <a href="blog.html" class="btn-primary">Διαβάστε Περισσότερα</a>
+                        </div>
+                        <div class="featured-image">
+                            <img src="/placeholder.svg?height=300&width=400" alt="Featured post">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blog Preview -->
+            <section class="blog-preview">
+                <div class="section-header">
+                    <h2 class="section-title">Πρόσφατα Άρθρα</h2>
+                    <a href="blog.html" class="btn-outline">Όλα τα Άρθρα</a>
+                </div>
+                <div class="blog-grid">
+                    <article class="blog-card">
+                        <img src="/placeholder.svg?height=200&width=400" alt="Blog post" class="blog-image">
+                        <div class="blog-content">
+                            <span class="blog-category">Διατροφή</span>
+                            <h3 class="blog-title">Μεσογειακή Διατροφή: Οδηγός για Αρχάριους</h3>
+                            <p class="blog-excerpt">Μάθετε τα βασικά της μεσογειακής διατροφής και πώς μπορεί να βελτιώσει την υγεία σας.</p>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <img src="/placeholder.svg?height=200&width=400" alt="Blog post" class="blog-image">
+                        <div class="blog-content">
+                            <span class="blog-category">Συμβουλές</span>
+                            <h3 class="blog-title">Πώς να Προγραμματίσετε τα Γεύματά σας</h3>
+                            <p class="blog-excerpt">Πρακτικές συμβουλές για αποτελεσματικό προγραμματισμό γευμάτων και εξοικονόμηση χρόνου.</p>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <img src="/placeholder.svg?height=200&width=400" alt="Blog post" class="blog-image">
+                        <div class="blog-content">
+                            <span class="blog-category">Πρωτεΐνες</span>
+                            <h3 class="blog-title">Οι Καλύτερες Πηγές Πρωτεΐνης</h3>
+                            <p class="blog-excerpt">Ανακαλύψτε τις πιο αποδοτικές πηγές πρωτεΐνης για τη διατροφή σας.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">&copy; 2025 Θερμιδομετρητής. Όλα τα δικαιώματα κατοχυρωμένα.</p>
+        </div>
+    </footer>
+
+    <script src="js/calorie-calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Υπολογισμός Δείκτη Μάζας Σώματος (ΔΜΣ / BMI)</title>
+    <meta name="description" content="Χρησιμοποίηστε την παρακάτω φόρμα για να υπολογίσετε το Δείκτη Μάζας Σώματος σας (ΔΜΣ)">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/calculator.css">
+    
+    <!-- Updated favicon references -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicons/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicons/favicon-16x16.png">
+    
+    <!-- og -->
+    <meta content="Υπολογισμός Δείκτη Μάζας Σώματος (ΔΜΣ / BMI)" property="og:title" />
+    <meta content="Χρησιμοποίηστε την παρακάτω φόρμα για να υπολογίσετε το Δείκτη Μάζας Σώματος σας (ΔΜΣ)" property="og:description" />
+  </head>
+<body>
+<div class="wrapper">
+
+<div class="calories-page-header">
+            <h1 class="page-header">Υπολογισμός ΔΜΣ (BMI)</h1>
+            <h2 class="page-header">Υπολογισμός Δείκτη Μάζας Σώματος</h2>
+            <div class="page-header-lead">
+              <p>Χρησιμοποίηστε την παρακάτω φόρμα για να υπολογίσετε το Δείκτη Μάζας Σώματος σας (ΔΜΣ)</p>
+                <p>Για να υπολογίσετε τον Δείκτη Μάζας Σώματός σας, εισάγετε το σωματικό σας βάρος (σε κιλά) και το ύψος σας (σε εκατοστά).</p>
+            </div>
+            <div class="header-images">
+                <a href="/">
+                    <img width="34px" height="34px" alt="food and beverages thermidometritis" src="images/icons/healthy-food.png" class="fc-images">
+                    Θερμιδομετρητής
+                </a>
+                <a href="./bmi.html">
+                    <img width="34px" height="34px" alt="bmi calculator" src="images/icons/bmi.png" class="fc-images">
+                    Υπολογισμός (BMI)
+                </a>
+                <a href="./whr.html">
+                    <img width="34px" height="34px" alt="food and beverages thermidometritis" src="images/icons/body-mass.png" class="fc-images">
+                    Υπολογισμός (WHR)
+                </a>   
+                <!-- 
+                <img width="34px" height="34px" alt="food and beverages thermidometritis" src="images/icons/fast-food.png" class="fc-images">-->
+            </div>
+</div>
+<script type="text/javascript">
+/*function bmiSum(e) {
+var weight = document.getElementsByName("weight")[0].value;
+var height = document.getElementsByName("height")[0].value;
+console.log(weight);
+var bmi = weight/(height/100*height/100)
+document.getElementById("bmi-out").innerHTML = bmi.toFixed(2);
+if (weight != null && height != null ) {
+if (bmi < 18.5 ) {document.getElementById("extra-info").innerHTML = " *είστε ελλιποβαρής";}
+if (bmi > 18.5 && bmi < 25) {document.getElementById("extra-info").innerHTML = " *το βάρος σας είναι κανονικό";}
+if (bmi > 25 && bmi < 30) {document.getElementById("extra-info").innerHTML = " *είστε στο στάδιο προ-παχυσαρκίας";}
+if (bmi > 30 && bmi < 35) {document.getElementById("extra-info").innerHTML = " *είστε στο στάδιο παχυσαρκίας Ι";}
+if (bmi > 35 && bmi < 40) {document.getElementById("extra-info").innerHTML = " *είστε στο στάδιο παχυσαρκίας II";}
+if (bmi > 40) {document.getElementById("extra-info").innerHTML = " *είστε στο στάδιο παχυσαρκίας III";}
+} else {
+  document.getElementById("bmi-out").innerHTML = "Τα πεδία είναι άδεια";
+}
+
+}*/
+</script>
+<style type="text/css">
+.calc-container {
+    max-width: 600px;
+    margin: 50px auto;
+    text-align: center;
+}
+.info-input input {
+    margin: 5px;
+}
+.info-input p {
+    font-weight: 600;
+    letter-spacing: -0.002em;
+display: flex;
+align-content: center;
+align-items: center;
+justify-content: space-evenly;
+}
+#extra-info {
+    color: cornflowerblue;
+}
+a.btnbmi, .btnbmi {
+    display: inline-block;
+    vertical-align: middle;
+    cursor: pointer;
+    color: #1ba59b;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 7px 20px;
+    text-align: center;
+    border-radius: 4px;
+    border: solid 1px #1ba59b;
+    letter-spacing: -.025em;
+    min-width: 145px;
+}
+input.btnbmi {
+    background-color: #5f6e6c;
+    border: unset;
+    color: #d1c5b2;
+    padding: 18px 25px;
+    border-radius: 30px;
+    transition: all .35s;
+}
+input.btnbmi:hover {
+    background-color: #1ba59b;
+    color: #fff;
+}
+.header-images a {
+    color: #5f6e6c;
+    font-weight: bolder;
+    text-decoration: none;
+    flex: 1 1 25%;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+.header-images {
+    max-width: 600px;
+    margin-inline: auto;
+}
+.header-images .fc-images {
+    margin-right: 0;
+    margin-bottom: .75rem;
+}
+.info-input input {
+    margin: 5px;
+    display: flex;
+    z-index: 3;
+    height: 44px;
+    background: #fff;
+    border: 1px solid #5f6e6c;
+    box-shadow: none;
+    border-radius: 24px;
+    text-align: center;
+    font-size: 18px;
+}
+@media screen and (max-width: 640px) {
+.header-images a {
+    font-size: 10px;
+}
+}
+</style>
+<div class="calc-container">
+<!--
+<div class="col-md-6 col-sm-6 col-xs-12" style="padding:0">
+<span style="font-size:18px">Φύλο:</span>
+<select id="sgender" onchange="myFunction()">
+    <option value="male">Άνδρας</option>
+    <option value="female">Γυναίκα</option>
+</select>
+</div>-->
+<div class="info-input">
+<p>Το βάρος σας (kg): <input type="text" name="weight"></p>
+<p>Το ύψος σας (cm): <input type="text" name="height"></p>
+<p>Το BMI σας είναι: <span id="bmi-out" class="bmi-out"> - </span><span id="extra-info"></span></p>
+<p><a target="_blank" href="https://www.who.int/europe/news-room/fact-sheets/item/a-healthy-lifestyle---who-recommendations">Σύμφωνα με τον Παγκόσμιο Οργανισμό Υγείας (Π.Ο.Υ.)</a></p>
+</div>
+<input class="btnbmi" type="button" value="Υπολογισμός BMI" onclick="bmiSum();">
+
+</div>
+
+<style type="text/css">
+#bmi-bar {
+  width: 100%;
+  height: 55px;
+  background-color: #820300;
+  position: relative;
+  display: flex;
+  box-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);
+  border-radius: 4px;
+  margin-bottom: 50px;
+}
+.bmi-zone {
+  height: 100%;
+  position: relative;
+      display: flex;
+    /* flex-wrap: wrap; */
+    justify-content: center;
+    align-items: center;
+}
+#bmi-indicator {
+    height: 100%;
+    width: 0;
+    background-color: transparent;
+    transition: width 0.3s ease;
+    position: absolute;
+    top: 0;
+    border-right: 2px solid #402B3A;
+}
+.bmi-zone-text {
+  position: relative;
+  /*top: 25px;*/
+  font-size: 12px;
+  color: #333;
+  text-align: center;
+  width: 100%;
+}
+#extra-info {
+  font-weight: bold;
+  text-align: center;
+}
+#zone1 {
+    background-color: #F0DBAF;
+}
+#zone2 {
+    background-color: #7ED7C1;
+}
+#zone2 > div {
+    color: #264653;
+}
+#zone3 {
+    background-color: #DC8686;
+}
+#zone3 > div {
+    color: #ffe8e8;
+}
+#zone4 {
+    background-color: #B06161;
+}
+#zone4 > div {
+    color: #ffe6e6;
+}
+#zone5 {
+    background-color: #9A4444;
+}
+#zone5 > div {
+    color: #ffe6e6;
+}
+</style>
+<div id="bmi-bar">
+  <div class="bmi-zone" id="zone1"><div class="bmi-zone-text">0 - 18.5</div></div>
+  <div class="bmi-zone" id="zone2"><div class="bmi-zone-text">18.5 - 25</div></div>
+  <div class="bmi-zone" id="zone3"><div class="bmi-zone-text">25.0 - 30</div></div>
+  <div class="bmi-zone" id="zone4"><div class="bmi-zone-text">30 - 35</div></div>
+  <div class="bmi-zone" id="zone5"><div class="bmi-zone-text">35 - 40</div></div>
+  <div id="bmi-indicator"></div>
+</div>
+
+
+<div class="content page-header-lead">
+<p><b>Δείκτης μάζας σώματος - ΔΜΣ</b></p>
+<p>Ο ΔΜΣ, που παλαιότερα ονομαζόταν δείκτης Quetelet, είναι ένα μέτρο για την ένδειξη της διατροφικής κατάστασης των ενηλίκων. Ορίζεται ως το βάρος ενός ατόμου σε χιλιόγραμμα διαιρούμενο με το τετράγωνο του ύψους του ατόμου σε μέτρα (kg/m2). Για παράδειγμα, ένας ενήλικας που ζυγίζει 70 kg και το ύψος του είναι 1,75 m θα έχει ΔΜΣ 22,9.</p>
+<p>70 (kg)/1,752 (m2) = 22,9 ΔΜΣ</p>
+
+<p><b>Σημείωση.</b> Ο ΔΜΣ προκύπτει από το βάρος ενός ατόμου σε κιλά, διαιρεμένο με το ύψος (στο τετράγωνο) σε εκατοστά. Τα συνιστώμενα επίπεδα είναι προσαρμοσμένα από την παγκόσμια σύσταση του ΠΟΥ για ΔΜΣ 18,5-24,9 ως φυσιολογικό ΔΜΣ.</p>
+<p>Σύμφωνα με τον Παγκόσμιο Οργανισμό Υγείας <a target="_blank" href="https://www.who.int/europe/news-room/fact-sheets/item/a-healthy-lifestyle---who-recommendations">(Π.Ο.Υ.)</a></p>
+<p>Για ενήλικες άνω των 20 ετών, ο Δείκτης Μάζας Σώματος (ΔΜΣ) εμπίπτει σε μία από τις ακόλουθες κατηγορίες.</p>
+
+<table rules="all" cellspacing="0" cellpadding="4" style="width: 100%;">
+  <thead>
+    <tr>
+      <th>
+        BMI
+      </th>
+      <th>
+        Διατροφική κατάσταση
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <p>
+          Κάτω από 18.5
+        </p>
+      </td>
+      <td>
+        <p>
+          Ελλιποβαρής
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>
+          18.5-24.9
+        </p>
+      </td>
+      <td>
+        <p>
+          Κανονικό βάρος
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>
+          25.0-29.9
+        </p>
+      </td>
+      <td>
+        <p>
+          Προ-παχυσαρκία
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>
+          30.0-34.9
+        </p>
+      </td>
+      <td>
+        <p>
+          Κατηγορία παχυσαρκίας Ι
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>
+          35.0-39.9
+        </p>
+      </td>
+      <td>
+        <p>
+          Κατηγορία παχυσαρκίας II
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>
+          Πάνω από 40
+        </p>
+      </td>
+      <td>
+        <p>
+          Κατηγορία παχυσαρκίας III
+        </p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+</div>
+
+<footer>
+    <div class="footer-wrapper wrapper">
+        <span>Copyright © thermidometritis <?php echo date('Y'); ?></span>
+    </div>
+</footer>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function () {
+  // Initial setup of BMI bar and zones
+  setupBmiBar();
+
+  // Attach event listener for BMI calculation
+  var calculateButton = document.getElementById('calculate-button');
+  calculateButton.addEventListener('click', bmiSum);
+});
+
+function setupBmiBar() {
+  var zone1 = document.getElementById("zone1");
+  var zone2 = document.getElementById("zone2");
+  var zone3 = document.getElementById("zone3");
+  var zone4 = document.getElementById("zone4");
+  var zone5 = document.getElementById("zone5");
+
+  // Set initial widths based on percentages
+  zone1.style.flexBasis = "30%";
+  zone2.style.flexBasis = "18.5%";
+  zone3.style.flexBasis = "18.5%"; // Adjusted to ensure the sum is 100%
+  zone4.style.flexBasis = "18.5%"; // Adjusted to ensure the sum is 100%
+  zone5.style.flexBasis = "12%";  // Adjusted to ensure the sum is 100%
+}
+
+function bmiSum() {
+  var weight = document.getElementsByName("weight")[0].value;
+  var height = document.getElementsByName("height")[0].value;
+  var bmi = weight / (height / 100 * height / 100);
+
+  // Update BMI indicator position
+  updateBmiIndicator(bmi);
+
+  // Update extra info based on BMI range
+  if (weight && height ) {
+     document.getElementById("bmi-out").innerHTML = bmi.toFixed(2);
+     updateExtraInfo(bmi);
+  }  else { // check input
+     document.getElementById("extra-info").innerHTML = "Τα πεδία είναι άδεια";
+  }
+}
+
+function updateBmiIndicator(bmi) {
+  var totalWidth = 100; // Total width of the BMI bar
+
+  var indicatorPosition = getIndicatorPosition(bmi);
+  document.getElementById("bmi-indicator").style.width = indicatorPosition + "%";
+}
+
+function updateExtraInfo(bmi) {
+  var extraInfoElement = document.getElementById("extra-info");
+
+  // Update extra info based on BMI range
+  if (bmi < 18.5) {
+    extraInfoElement.innerHTML = " *είστε ελλιποβαρής";
+  } else if (bmi < 25) {
+    extraInfoElement.innerHTML = " *το βάρος σας είναι κανονικό";
+  } else if (bmi < 30) {
+    extraInfoElement.innerHTML = " *είστε στο στάδιο προ-παχυσαρκίας";
+  } else if (bmi < 35) {
+    extraInfoElement.innerHTML = " *είστε στο στάδιο παχυσαρκίας Ι";
+  } else if (bmi < 40) {
+    extraInfoElement.innerHTML = " *είστε στο στάδιο παχυσαρκίας II";
+  } else {
+    extraInfoElement.innerHTML = " *είστε στο στάδιο παχυσαρκίας III";
+  }
+}
+
+function getIndicatorPosition(bmi) {
+  if (bmi <= 18.5) {
+    return Math.min((bmi / 18.5) * 30, 100);
+  } else if (bmi <= 25) {
+    return Math.min((bmi - 18.5) / (25 - 18.5) * 18.5 + 30, 100);
+  } else if (bmi <= 30) {
+    return Math.min((bmi - 25) / (30 - 25) * 18.5 + 48.5, 100);
+  } else if (bmi <= 35) {
+    return Math.min((bmi - 30) / (35 - 30) * 18.5 + 67, 100);
+  } else {
+    return Math.min((bmi - 35) / (40 - 35) * 12 + 85.5, 100);
+  }
+}
+</script>
+  </body>
+</html>
